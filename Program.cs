@@ -1,4 +1,4 @@
-﻿List<string> tareas = new();
+﻿List<Tarea> tareas = new();
 bool salir = false;
 
 while (!salir)
@@ -16,7 +16,21 @@ while (!salir)
     switch (opcion)
     {
         case "1":
-            Console.WriteLine("Funcionalidad pendiente.");
+            Console.Write("Nombre de la tarea: ");
+            string nombre = (Console.ReadLine() ?? "").Trim();
+            if (string.IsNullOrEmpty(nombre))
+            {
+                Console.WriteLine("El nombre no puede estar vacío.");
+                break;
+            }
+            Console.Write("Prioridad (1=Alta, 2=Media, 3=Baja): ");
+            if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+            {
+                Console.WriteLine("Prioridad inválida. Debe ser 1, 2 o 3.");
+                break;
+            }
+            tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad, Completada = false });
+            Console.WriteLine("Tarea agregada correctamente.");
             break;
         case "2":
             Console.WriteLine("Funcionalidad pendiente.");
