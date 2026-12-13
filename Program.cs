@@ -44,7 +44,13 @@ while (!salir)
                 Console.WriteLine("No hay tareas para eliminar.");
                 break;
             }
+            var listaEliminar = tareas.OrderBy(t => t.Prioridad).ToList();
             Console.Write("Número de tarea a eliminar: ");
+            if (!int.TryParse(Console.ReadLine(), out int numEliminar) || numEliminar < 1 || numEliminar > listaEliminar.Count)
+            {
+                Console.WriteLine("Número de tarea inválido.");
+                break;
+            }
             break;
         case "5":
             salir = true;
