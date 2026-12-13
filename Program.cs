@@ -33,7 +33,17 @@ while (!salir)
             Console.WriteLine("Tarea agregada correctamente.");
             break;
         case "2":
-            Console.WriteLine("Funcionalidad pendiente.");
+            if (tareas.Count == 0)
+            {
+                Console.WriteLine("No hay tareas registradas.");
+                break;
+            }
+            var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+            for (int i = 0; i < ordenadas.Count; i++)
+            {
+                string estado = ordenadas[i].Completada ? "X" : " ";
+                Console.WriteLine($"{i + 1}. [{estado}] {ordenadas[i].Nombre} (Prioridad: {ordenadas[i].Prioridad})");
+            }
             break;
         case "3":
             Console.WriteLine("Funcionalidad pendiente.");
