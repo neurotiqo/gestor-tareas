@@ -46,7 +46,22 @@ while (!salir)
             }
             break;
         case "3":
-            Console.WriteLine("Funcionalidad pendiente.");
+            if (tareas.Count == 0)
+            {
+                Console.WriteLine("No hay tareas para marcar.");
+                break;
+            }
+            var listaMarcar = tareas.OrderBy(t => t.Prioridad).ToList();
+            Console.Write("Número de tarea a marcar como hecha: ");
+            if (int.TryParse(Console.ReadLine(), out int numMarcar) && numMarcar >= 1 && numMarcar <= listaMarcar.Count)
+            {
+                listaMarcar[numMarcar - 1].Completada = true;
+                Console.WriteLine("Tarea marcada como completada.");
+            }
+            else
+            {
+                Console.WriteLine("Número de tarea inválido.");
+            }
             break;
         case "4":
             Console.WriteLine("Funcionalidad pendiente.");
