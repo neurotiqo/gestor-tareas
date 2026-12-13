@@ -39,7 +39,12 @@ while (!salir)
             Console.WriteLine("Funcionalidad pendiente.");
             break;
         case "4":
-            Console.WriteLine("Funcionalidad pendiente.");
+            if (tareas.Count == 0)
+            {
+                Console.WriteLine("No hay tareas para eliminar.");
+                break;
+            }
+            Console.Write("Número de tarea a eliminar: ");
             break;
         case "5":
             salir = true;
