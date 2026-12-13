@@ -64,7 +64,22 @@ while (!salir)
             }
             break;
         case "4":
-            Console.WriteLine("Funcionalidad pendiente.");
+            if (tareas.Count == 0)
+            {
+                Console.WriteLine("No hay tareas para eliminar.");
+                break;
+            }
+            var listaEliminar = tareas.OrderBy(t => t.Prioridad).ToList();
+            Console.Write("Número de tarea a eliminar: ");
+            if (int.TryParse(Console.ReadLine(), out int numEliminar) && numEliminar >= 1 && numEliminar <= listaEliminar.Count)
+            {
+                tareas.Remove(listaEliminar[numEliminar - 1]);
+                Console.WriteLine("Tarea eliminada correctamente.");
+            }
+            else
+            {
+                Console.WriteLine("Número de tarea inválido.");
+            }
             break;
         case "5":
             salir = true;
