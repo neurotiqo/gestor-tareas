@@ -39,9 +39,10 @@ while (!salir)
                 break;
             }
             var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
-            foreach (var t in ordenadas)
+            for (int i = 0; i < ordenadas.Count; i++)
             {
-                Console.WriteLine($"{t.Nombre} (Prioridad: {t.Prioridad})");
+                string estado = ordenadas[i].Completada ? "X" : " ";
+                Console.WriteLine($"{i + 1}. [{estado}] {ordenadas[i].Nombre} (Prioridad: {ordenadas[i].Prioridad})");
             }
             break;
         case "3":
